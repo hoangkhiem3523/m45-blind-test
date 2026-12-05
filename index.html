@@ -13,42 +13,93 @@
     }
     header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 20px; background: #111827; border-bottom: 1px solid #1f2937;
+      padding: 8px 18px; background: #111827; border-bottom: 1px solid #1f2937;
+      flex-shrink: 0;
     }
-    .title { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+    .title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 10px; }
     .pill { background: #1e293b; color: #38bdf8; padding: 3px 10px; border-radius: 99px; font-size: 12px; }
-    .progress { font-size: 14px; color: #94a3b8; }
-    .bar-wrap { width: 200px; height: 8px; background: #1e293b; border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; margin-left: 10px; }
+    .progress { font-size: 13px; color: #94a3b8; }
+    .bar-wrap { width: 180px; height: 8px; background: #1e293b; border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; margin-left: 8px; }
     .bar { height: 100%; background: #38bdf8; transition: width 0.2s; }
+
+    /* Sticky 1-line Guideline bar while grading */
+    #guide-bar {
+      display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
+      padding: 7px 16px; background: #0f172a; border-bottom: 1px solid #1e293b;
+      font-size: 13px; color: #cbd5e1; flex-shrink: 0;
+    }
+    .g-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot-easy { background: #22c55e; }
+    .dot-hard { background: #ef4444; }
+    .dot-unc { background: #f59e0b; }
+
+    /* Main workspace: image stage + right 90-cell sidebar */
+    .workspace {
+      flex: 1; display: flex; min-height: 0; overflow: hidden;
+    }
     main {
       flex: 1; display: flex; align-items: center; justify-content: center;
-      padding: 14px 18px; min-height: 0; overflow-y: auto;
+      padding: 12px 14px; min-width: 0; min-height: 0; overflow-y: auto;
     }
     #case-img {
       max-width: 100%; max-height: 100%; object-fit: contain;
       border-radius: 8px; border: 1px solid #1e293b;
     }
+
+    aside#grid-panel {
+      width: 236px; flex-shrink: 0; background: #111827; border-left: 1px solid #1f2937;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto;
+    }
+    .grid-header {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .grid-stats {
+      display: flex; justify-content: space-between; font-size: 12px;
+      background: #0f172a; padding: 6px 8px; border-radius: 6px; border: 1px solid #1e293b;
+    }
+    .grid-90 {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px;
+    }
+    .cell {
+      height: 24px; border-radius: 4px; border: 1px solid #334155;
+      background: #1e293b; color: #94a3b8; font-size: 11px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: transform 0.08s, border-color 0.12s;
+      user-select: none;
+    }
+    .cell:hover { transform: scale(1.08); border-color: #94a3b8; }
+    .cell.easy { background: #15803d; border-color: #22c55e; color: #fff; }
+    .cell.hard { background: #b91c1c; border-color: #ef4444; color: #fff; }
+    .cell.unc  { background: #b45309; border-color: #f59e0b; color: #fff; }
+    .cell.current { outline: 2px solid #38bdf8; outline-offset: 1px; z-index: 2; }
+
+    .btn-submit-all {
+      width: 100%; padding: 9px 10px; border-radius: 8px; border: none;
+      background: #0284c7; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn-submit-all:disabled { background: #1e293b; color: #64748b; cursor: not-allowed; }
+
     footer {
       display: flex; align-items: center; justify-content: center; gap: 12px;
-      padding: 12px 20px; background: #111827; border-top: 1px solid #1f2937;
-      flex-wrap: wrap;
+      padding: 10px 18px; background: #111827; border-top: 1px solid #1f2937;
+      flex-wrap: wrap; flex-shrink: 0;
     }
     button {
-      border: none; border-radius: 8px; padding: 10px 18px; font-size: 15px;
+      border: none; border-radius: 8px; padding: 10px 18px; font-size: 14px;
       font-weight: 600; cursor: pointer; color: #fff; transition: transform 0.08s, opacity 0.15s;
     }
     button:active { transform: scale(0.97); }
     .btn-primary { background: #0284c7; padding: 12px 26px; font-size: 16px; }
     .btn-easy { background: #16a34a; }
     .btn-hard { background: #dc2626; }
-    .btn-unc { background: #334155; border: 1px solid #475569; }
-    .btn-unc.active { background: #d97706; border-color: #f59e0b; }
+    .btn-unc { background: #d97706; }
     .btn-back { background: #1e293b; color: #cbd5e1; }
     input[type="text"] {
       background: #0f172a; border: 1px solid #334155; color: #f8fafc;
       border-radius: 8px; padding: 10px 14px; font-size: 15px;
     }
-    input#note { width: 190px; font-size: 14px; padding: 9px 12px; }
     .lobby {
       max-width: 660px; width: 100%; text-align: center;
       background: #111827; border: 1px solid #1e293b; border-radius: 14px; padding: 28px 26px;
@@ -64,12 +115,18 @@
     .login-row input { width: 290px; }
     .err { color: #f87171; font-size: 13px; margin-top: 8px; min-height: 18px; }
     .done-box {
-      text-align: center; padding: 36px; background: #111827; border-radius: 12px;
+      text-align: center; padding: 34px; background: #111827; border-radius: 12px;
       border: 1px solid #1e293b; max-width: 560px;
     }
     .done-box h2 { color: #22c55e; margin-bottom: 10px; }
     .done-actions { margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .workspace { flex-direction: column; }
+      aside#grid-panel { width: 100%; max-height: 160px; border-left: none; border-top: 1px solid #1f2937; }
+      .grid-90 { grid-template-columns: repeat(15, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -84,25 +141,40 @@
     </div>
   </header>
 
-  <main id="stage"></main>
+  <div id="guide-bar" class="hidden">
+    <span class="g-item"><span class="dot dot-easy"></span><b>1 = DỄ:</b> Rõ 2 cạnh / đủ điểm LiDAR & Camera, tự tin vẽ box 3D</span>
+    <span class="g-item"><span class="dot dot-hard"></span><b>2 = KHÓ:</b> Thưa điểm / 1 vệt mỏng / che khuất nặng, dễ lệch box</span>
+    <span class="g-item"><span class="dot dot-unc"></span><b>3 = PHÂN VÂN:</b> Lưỡng lự giữa Dễ & Khó</span>
+  </div>
+
+  <div class="workspace">
+    <main id="stage"></main>
+    <aside id="grid-panel" class="hidden">
+      <div class="grid-header">
+        <span>90 ảnh (Click để sửa)</span>
+        <span id="grid-count">0/90</span>
+      </div>
+      <div class="grid-stats" id="grid-stats"></div>
+      <div class="grid-90" id="grid-90"></div>
+      <button id="btn-submit-side" class="btn-submit-all" disabled onclick="goFinish()">Hoàn tất & Nộp bài</button>
+    </aside>
+  </div>
 
   <footer id="controls" class="hidden">
     <button class="btn-back" onclick="goBack()">← Quay lại (Backspace)</button>
     <button class="btn-easy" onclick="submitGrade(0, 0)">1 — DỄ / RÕ (Phím 1)</button>
     <button class="btn-hard" onclick="submitGrade(1, 0)">2 — KHÓ GÁN 3D (Phím 2)</button>
-    <button class="btn-unc active" onclick="submitGrade(1, 1)">3 — PHÂN VÂN (Phím 3)</button>
+    <button class="btn-unc" onclick="submitGrade(1, 1)">3 — PHÂN VÂN (Phím 3)</button>
   </footer>
 
   <script>
-    // Google Apps Script Web App URL (auto-saves results 24/7 to Google Sheet)
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbynGUQIaOEHlV4en7OrpsCYX-1Xfww5bwx9W1YjN2uyCyGiFJa-9f8yIoc-5yB220k/exec";
 
     let baseCases = null;
     let currentUser = null;
-    let seq = []; // array of { order_idx, img_hash, is_warmup }
-    let grades = {}; // order_idx -> record
+    let seq = [];
+    let grades = {};
     let idx = 0;
-    let uncertain = 0;
     let shownAt = performance.now();
     let lastSubmitAt = 0;
     let submittedToSheet = false;
@@ -155,6 +227,8 @@
       currentUser = null;
       document.getElementById('user-pill').classList.add('hidden');
       document.getElementById('progress-wrap').classList.add('hidden');
+      document.getElementById('guide-bar').classList.add('hidden');
+      document.getElementById('grid-panel').classList.add('hidden');
       document.getElementById('controls').classList.add('hidden');
       document.getElementById('stage').innerHTML = `
         <div class="lobby">
@@ -165,7 +239,7 @@
             • Phím <b>1 (DỄ / RÕ)</b>: Điểm LiDAR rõ hình dáng (thấy 2 cạnh / đủ điểm xác định kích thước), tự tin vẽ box 3D chính xác.<br/>
             • Phím <b>2 (KHÓ)</b>: Điểm LiDAR quá thưa / chỉ còn 1 vệt mỏng khó đoán chiều dài-rộng / bị che khuất nặng, gán box 3D rất dễ lệch.<br/>
             • Phím <b>3 (PHÂN VÂN)</b>: Khó quyết định giữa Dễ và Khó.<br/>
-            • Bấm <b>Backspace</b> để quay lại nếu bấm nhầm.<br/>
+            • Bấm <b>Backspace</b> hoặc click vào <b>90 ô bên phải</b> để xem/sửa lại bất kỳ ảnh nào.<br/>
             <i>Auto save mỗi thao tác nên không cần lo khi cúp điện hay sập mạng.</i>
           </div>
           <div class="login-row">
@@ -208,9 +282,11 @@
       idx = seq.findIndex(item => !(String(item.order_idx) in grades));
       if (idx === -1) idx = seq.length;
 
-      document.getElementById('user-pill').textContent = `Người chấm: ${currentUser}`;
+      document.getElementById('user-pill').textContent = `MSHV: ${currentUser}`;
       document.getElementById('user-pill').classList.remove('hidden');
       document.getElementById('progress-wrap').classList.remove('hidden');
+      document.getElementById('guide-bar').classList.remove('hidden');
+      document.getElementById('grid-panel').classList.remove('hidden');
       document.getElementById('controls').classList.remove('hidden');
       renderCase();
     }
@@ -221,6 +297,45 @@
         grades,
         submitted: submittedToSheet
       }));
+    }
+
+    function renderGrid() {
+      let cEasy = 0, cHard = 0, cUnc = 0;
+      const html = seq.map((item, i) => {
+        const g = grades[String(item.order_idx)];
+        let cls = 'cell';
+        if (g) {
+          if (Number(g.uncertain) === 1) { cls += ' unc'; cUnc++; }
+          else if (Number(g.is_hard) === 1) { cls += ' hard'; cHard++; }
+          else { cls += ' easy'; cEasy++; }
+        }
+        if (i === idx) cls += ' current';
+        return `<div class="${cls}" onclick="jumpTo(${i})" title="Ảnh #${item.order_idx}">${item.order_idx}</div>`;
+      }).join('');
+
+      const doneCount = cEasy + cHard + cUnc;
+      document.getElementById('grid-90').innerHTML = html;
+      document.getElementById('grid-count').textContent = `${doneCount}/${seq.length}`;
+      document.getElementById('grid-stats').innerHTML =
+        `<span style="color:#4ade80;">● ${cEasy}</span>` +
+        `<span style="color:#f87171;">● ${cHard}</span>` +
+        `<span style="color:#fbbf24;">● ${cUnc}</span>`;
+
+      const sideBtn = document.getElementById('btn-submit-side');
+      sideBtn.disabled = doneCount < seq.length;
+      sideBtn.textContent = doneCount >= seq.length
+        ? (submittedToSheet ? '✓ Đã nộp (Xem màn hình nộp)' : 'Nộp bài 90/90 →')
+        : `Còn ${seq.length - doneCount} ảnh`;
+    }
+
+    function jumpTo(targetIdx) {
+      idx = targetIdx;
+      renderCase();
+    }
+
+    function goFinish() {
+      idx = seq.length;
+      renderCase();
     }
 
     async function sendToGoogleSheet() {
@@ -243,12 +358,12 @@
         if (res.ok && parsed && parsed.ok) {
           submittedToSheet = true;
           saveLocal();
-          if (statusEl) statusEl.innerHTML = `<b style="color:#4ade80;">Đã gửi và xác nhận lưu ${parsed.saved} dòng vào Google Sheet thành công!</b> Bạn có thể đóng tab này rồi nhé.`;
+          renderGrid();
+          if (statusEl) statusEl.innerHTML = `<b style="color:#4ade80;">Đã gửi và xác nhận lưu ${parsed.saved} dòng vào Google Sheet thành công!</b> Bạn có thể đóng tab này hoặc click ô bên phải để xem lại.`;
         } else {
           if (statusEl) statusEl.innerHTML = `<b style="color:#f87171;">Google Sheet trả lỗi (HTTP ${res.status}):</b> hãy bấm Gửi lại hoặc Tải CSV dự phòng.`;
         }
       } catch (err) {
-        // Fallback no-cors in case browser extension/policy blocks reading redirect response
         try {
           await fetch(GOOGLE_SCRIPT_URL, {
             method: 'POST',
@@ -258,6 +373,7 @@
           });
           submittedToSheet = true;
           saveLocal();
+          renderGrid();
           if (statusEl) statusEl.innerHTML = '<b style="color:#4ade80;">Đã gửi 90/90 kết quả về Google Sheet!</b> Bạn có thể đóng tab này rồi nhé.';
         } catch (err2) {
           if (statusEl) statusEl.innerHTML = `<b style="color:#fbbf24;">Lỗi mạng (${err2.message}) — hãy bấm nút Gửi lại hoặc Tải CSV dự phòng.</b>`;
@@ -287,6 +403,7 @@
       const doneCount = Object.keys(grades).length;
       const pct = seq.length ? Math.round((doneCount / seq.length) * 100) : 0;
       document.getElementById('bar').style.width = pct + '%';
+      renderGrid();
 
       const stage = document.getElementById('stage');
       if (idx >= seq.length) {
@@ -301,7 +418,7 @@
             </div>
           </div>`;
         if (!submittedToSheet) sendToGoogleSheet();
-        else document.getElementById('sync-status').innerHTML = '<b style="color:#4ade80;">Đã gửi tự động 90/90 kết quả về Google Sheet thành công!</b> Bạn có thể đóng tab này rồi nhé.';
+        else document.getElementById('sync-status').innerHTML = '<b style="color:#4ade80;">Đã gửi và xác nhận lưu 90 dòng vào Google Sheet thành công!</b> Bạn có thể đóng tab này hoặc click ô bên phải để kiểm tra lại.';
         return;
       }
 
@@ -340,6 +457,8 @@
       };
       submittedToSheet = false;
       saveLocal();
+
+      // Advance to next image (or stay at finish if all done)
       idx += 1;
       renderCase();
     }
