@@ -161,15 +161,16 @@
       document.getElementById('stage').innerHTML = `
         <div class="lobby">
           <h1>Chấm Mù Độ Khó Gán Nhãn 3D LiDAR (90 ảnh ~ 4 phút)</h1>
-          <p>Nhập <b>MSSV hoặc Tên</b> của bạn — hệ thống sẽ tự động xáo trộn 1 bộ đề riêng cho bạn và gửi thẳng kết quả về Google Sheet khi xong.</p>
+          <p>Nhập <b>MSHV (5 số cuối) hoặc Tên</b> của bạn — hệ thống sẽ tự động tạo 1 bộ đề riêng cho bạn và gửi thẳng kết quả về với admin.</p>
           <div class="guide">
             <b>Tiêu chí chấm (nhìn cả Camera 2D + LiDAR BEV):</b><br/>
             • Phím <b>0 (DỄ / RÕ)</b>: Điểm LiDAR rõ hình dáng (thấy 2 cạnh / đủ điểm xác định kích thước), tự tin vẽ box 3D chính xác.<br/>
             • Phím <b>1 (KHÓ)</b>: Điểm LiDAR quá thưa / chỉ còn 1 vệt mỏng khó đoán chiều dài-rộng / bị che khuất nặng, gán box 3D rất dễ lệch.<br/>
-            • <i>5 ảnh đầu là khởi động làm quen. Bấm <b>Backspace</b> để quay lại nếu bấm nhầm. Tiến độ tự lưu trên máy bạn.</i>
+            • Bấm <b>Backspace</b> để quay lại nếu bấm nhầm.<br/>
+            <i>Auto save mỗi thao tác nên không cần lo khi cúp điện hay sập mạng.</i>
           </div>
           <div class="login-row">
-            <input id="user-input" type="text" placeholder="VD: 21110123 hoặc Minh_AI20K" onkeydown="if(event.key==='Enter') startSession()" />
+            <input id="user-input" type="text" placeholder="VD: 12345 hoặc Minh" onkeydown="if(event.key==='Enter') startSession()" />
             <button class="btn-primary" onclick="startSession()">Bắt đầu chấm →</button>
           </div>
           <div id="login-err" class="err"></div>
@@ -181,7 +182,7 @@
       const raw = document.getElementById('user-input')?.value || '';
       const uid = sanitizeUser(raw);
       if (!uid) {
-        document.getElementById('login-err').textContent = 'Vui lòng nhập MSSV hoặc Tên (chữ/số).';
+        document.getElementById('login-err').textContent = 'Vui lòng nhập MSHV (5 số cuối) hoặc Tên của bạn.';
         return;
       }
       await loadCases();
