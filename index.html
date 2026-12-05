@@ -75,11 +75,12 @@
     .cell.unc  { background: #b45309; border-color: #f59e0b; color: #fff; }
     .cell.current { outline: 2px solid #38bdf8; outline-offset: 1px; z-index: 2; }
 
-    .btn-submit-all {
-      width: 100%; padding: 9px 10px; border-radius: 8px; border: none;
-      background: #0284c7; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+    .side-status {
+      width: 100%; padding: 9px 10px; border-radius: 8px; text-align: center;
+      background: #1e293b; color: #94a3b8; font-weight: 700; font-size: 13px;
+      user-select: none;
     }
-    .btn-submit-all:disabled { background: #1e293b; color: #64748b; cursor: not-allowed; }
+    .side-status.done { background: #14532d; color: #4ade80; border: 1px solid #22c55e; }
 
     footer {
       display: flex; align-items: center; justify-content: center; gap: 12px;
@@ -156,7 +157,7 @@
       </div>
       <div class="grid-stats" id="grid-stats"></div>
       <div class="grid-90" id="grid-90"></div>
-      <button id="btn-submit-side" class="btn-submit-all" disabled onclick="goFinish()">Hoàn tất & Nộp bài</button>
+      <div id="side-status" class="side-status">Còn 90 ảnh</div>
     </aside>
   </div>
 
@@ -322,20 +323,18 @@
         `<span style="color:#f87171;">● ${cHard}</span>` +
         `<span style="color:#fbbf24;">● ${cUnc}</span>`;
 
-      const sideBtn = document.getElementById('btn-submit-side');
-      sideBtn.disabled = doneCount < seq.length;
-      sideBtn.textContent = doneCount >= seq.length
-        ? (submittedToSheet ? '✓ Đã nộp (Xem màn hình nộp)' : 'Nộp bài 90/90 →')
-        : `Còn ${seq.length - doneCount} ảnh`;
+      const sideStatus = document.getElementById('side-status');
+      if (doneCount >= seq.length) {
+        sideStatus.classList.add('done');
+        sideStatus.textContent = `✓ Đã xong ${seq.length}/${seq.length}`;
+      } else {
+        sideStatus.classList.remove('done');
+        sideStatus.textContent = `Còn ${seq.length - doneCount} ảnh`;
+      }
     }
 
     function jumpTo(targetIdx) {
       idx = targetIdx;
-      renderCase();
-    }
-
-    function goFinish() {
-      idx = seq.length;
       renderCase();
     }
 
@@ -360,8 +359,10 @@
           submittedToSheet = true;
           saveLocal();
           renderGrid();
-          if (statusEl) statusEl.innerHTML = `<b style="color:#4ade80;">Đã gửi và xác nhận lưu ${parsed.saved} ảnh thành công!</b> Bạn có thể đóng tab này hoặc click ô bên phải để xem lại.`;
+          document.getElementById('retry-wrap')?.classList.add('hidden');
+          if (statusEl) statusEl.innerHTML = `<b style="color:#4ade80;">Đã tự động lưu ${parsed.saved} ảnh thành công!</b> Bạn có thể đóng tab này hoặc click ô bên phải để xem lại.`;
         } else {
+          document.getElementById('retry-wrap')?.classList.remove('hidden');
           if (statusEl) statusEl.innerHTML = `<b style="color:#f87171;">Máy chủ trả lỗi (HTTP ${res.status}):</b> hãy bấm nút Gửi lại kết quả.`;
         }
       } catch (err) {
@@ -375,8 +376,10 @@
           submittedToSheet = true;
           saveLocal();
           renderGrid();
-          if (statusEl) statusEl.innerHTML = '<b style="color:#4ade80;">Đã gửi kết quả thành công!</b> Bạn có thể đóng tab này rồi nhé.';
+          document.getElementById('retry-wrap')?.classList.add('hidden');
+          if (statusEl) statusEl.innerHTML = '<b style="color:#4ade80;">Đã tự động lưu kết quả thành công!</b> Bạn có thể đóng tab này rồi nhé.';
         } catch (err2) {
+          document.getElementById('retry-wrap')?.classList.remove('hidden');
           if (statusEl) statusEl.innerHTML = `<b style="color:#fbbf24;">Lỗi mạng (${err2.message}) — hãy bấm nút Gửi lại kết quả.</b>`;
         }
       }
@@ -394,13 +397,13 @@
         stage.innerHTML = `
           <div class="done-box">
             <h2>Cảm ơn ${currentUser} đã chấm xong ${doneCount}/${seq.length} ảnh!</h2>
-            <p id="sync-status" style="color:#cbd5e1;line-height:1.6;">Đang đồng bộ kết quả...</p>
-            <div class="done-actions">
+            <p id="sync-status" style="color:#cbd5e1;line-height:1.6;">Đang tự động lưu kết quả...</p>
+            <div id="retry-wrap" class="done-actions hidden">
               <button class="btn-primary" onclick="sendToGoogleSheet()">Gửi lại kết quả</button>
             </div>
           </div>`;
         if (!submittedToSheet) sendToGoogleSheet();
-        else document.getElementById('sync-status').innerHTML = '<b style="color:#4ade80;">Đã gửi và xác nhận lưu kết quả thành công!</b> Bạn có thể đóng tab này hoặc click ô bên phải để kiểm tra lại.';
+        else document.getElementById('sync-status').innerHTML = '<b style="color:#4ade80;">Đã tự động lưu kết quả thành công!</b> Bạn có thể đóng tab này hoặc click ô bên phải để kiểm tra lại.';
         return;
       }
 
@@ -440,8 +443,12 @@
       submittedToSheet = false;
       saveLocal();
 
-      // Advance to next image (or stay at finish if all done)
-      idx += 1;
+      // If all 90 images are graded, jump straight to Thank-you + auto-submit
+      if (Object.keys(grades).length >= seq.length) {
+        idx = seq.length;
+      } else {
+        idx += 1;
+      }
       renderCase();
     }
 
