@@ -312,9 +312,7 @@
       idx = seq.findIndex(item => !(String(item.order_idx) in grades));
       if (idx === -1) idx = seq.length;
 
-      document.getElementById('user-pill').textContent = currentDisplayName
-        ? `MSHV: ${currentUser} · ${currentDisplayName}`
-        : `MSHV: ${currentUser}`;
+      document.getElementById('user-pill').textContent = `MSHV: ${currentUser}`;
       document.getElementById('user-pill').classList.remove('hidden');
       document.getElementById('progress-wrap').classList.remove('hidden');
       document.getElementById('guide-bar').classList.remove('hidden');
