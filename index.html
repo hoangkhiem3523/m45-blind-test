@@ -173,7 +173,9 @@
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbynGUQIaOEHlV4en7OrpsCYX-1Xfww5bwx9W1YjN2uyCyGiFJa-9f8yIoc-5yB220k/exec";
 
     let baseCases = null;
+    let studentMap = null;
     let currentUser = null;
+    let currentDisplayName = '';
     let seq = [];
     let grades = {};
     let idx = 0;
@@ -218,10 +220,35 @@
       return `m45_blind_v2_${uid}`;
     }
 
+    function fnv1aHex(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      return h.toString(16).padStart(8, '0');
+    }
+
+    function lookupStudentName(uid) {
+      if (!studentMap) return '';
+      const m = uid.match(/(\d{4,})$/);
+      if (!m) return '';
+      const l5 = m[1].slice(-5).padStart(5, '0');
+      return studentMap[fnv1aHex('m45_ai20k_v1:' + l5)] || '';
+    }
+
     async function loadCases() {
       if (!baseCases) {
         const res = await fetch('./cases.json');
         baseCases = await res.json();
+      }
+      if (!studentMap) {
+        try {
+          const res = await fetch('./students.json');
+          if (res.ok) studentMap = await res.json();
+        } catch {
+          studentMap = {};
+        }
       }
     }
 
@@ -262,6 +289,7 @@
       }
       await loadCases();
       currentUser = uid;
+      currentDisplayName = lookupStudentName(uid);
       submittedToSheet = false;
 
       const seed = hashString(uid);
@@ -284,7 +312,9 @@
       idx = seq.findIndex(item => !(String(item.order_idx) in grades));
       if (idx === -1) idx = seq.length;
 
-      document.getElementById('user-pill').textContent = `MSHV: ${currentUser}`;
+      document.getElementById('user-pill').textContent = currentDisplayName
+        ? `MSHV: ${currentUser} · ${currentDisplayName}`
+        : `MSHV: ${currentUser}`;
       document.getElementById('user-pill').classList.remove('hidden');
       document.getElementById('progress-wrap').classList.remove('hidden');
       document.getElementById('guide-bar').classList.remove('hidden');
@@ -393,10 +423,11 @@
 
       const stage = document.getElementById('stage');
       if (idx >= seq.length) {
+        const thanksWho = currentDisplayName ? `bạn ${currentDisplayName}` : currentUser;
         document.getElementById('status-text').textContent = `Hoàn thành ${doneCount}/${seq.length} (100%)`;
         stage.innerHTML = `
           <div class="done-box">
-            <h2>Cảm ơn ${currentUser} đã chấm xong ${doneCount}/${seq.length} ảnh!</h2>
+            <h2>Cảm ơn ${thanksWho} đã chấm xong ${doneCount}/${seq.length} ảnh!</h2>
             <p id="sync-status" style="color:#cbd5e1;line-height:1.6;">Đang tự động lưu kết quả...</p>
             <div id="retry-wrap" class="done-actions hidden">
               <button class="btn-primary" onclick="sendToGoogleSheet()">Gửi lại kết quả</button>
